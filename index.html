@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수학 도장판</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5f6">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="도장판">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 아이폰 16 프로(402×874) 세로 화면 전용. 남는 높이에 맞춰 판 크기가 정해져 스크롤 없이 한 화면에 들어온다 */
+:root{color-scheme:light;--paper:#fff;--ink:#33232b;--w:min(100vw,402px)}
+/* 학생별 색: g 테두리와 고른 이름표, i 도장과 버튼, s 버튼 그림자, t 글자 */
+[data-c="0"]{--g:#ffd6dd;--i:#f294a7;--s:#dc7389;--t:#7d2038}
+[data-c="1"]{--g:#d3e8fa;--i:#8dbfea;--s:#6a9fce;--t:#1f4a75}
+[data-c="2"]{--g:#fdeabf;--i:#ecb968;--s:#cf9640;--t:#6b4008}
+[data-c="3"]{--g:#e5dbfa;--i:#b8a3e4;--s:#967dc8;--t:#463073}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none;touch-action:manipulation}
+/* 배경: 옅은 분홍 바탕의 별무늬 */
+html{background:#fff5f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='728' height='1308' viewBox='0 0 728 1308'%3E%3Cpath fill='%23dcc5cb' d='M93 -11l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM403 -11l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM506 -25l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM198 -27l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM721 -8l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM239 61l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM545 61l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM351 102l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM661 103l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM40 103l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM199 163l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM513 163l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM713 180l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM404 184l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM96 185l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM1 270l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM307 270l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM613 274l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM135 315l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM449 315l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM239 372l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM549 372l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM661 414l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM41 416l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM351 416l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM198 475l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM506 477l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM94 492l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM404 492l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM721 495l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM545 552l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM207 565l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM351 592l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM40 593l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM661 594l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM512 654l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM218 669l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM713 670l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM404 675l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM96 676l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM1 760l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM308 760l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM613 764l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM135 805l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM449 805l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM550 862l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM239 863l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM661 905l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM40 906l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM351 907l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM198 965l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM506 968l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM93 983l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM403 983l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM721 986l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM308 1072l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM613 1072l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM-7 1077l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM135 1117l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM444 1118l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM550 1168l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM239 1176l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM661 1217l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM40 1224l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM356 1224l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM199 1278l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM512 1280l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM94 1295l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM714 1295l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5zM409 1301l3.8 10.2 10.9.5-8.5 6.8 2.9 10.5-9.1-6-9.1 6 2.9-10.5-8.5-6.8 10.9-.5z'/%3E%3C/svg%3E") center top/max(402px,55.7vh) auto}
+body{margin:0;color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-text-size-adjust:100%;}
+#app{overflow-x:clip;display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:var(--w);height:100%;max-height:874px;margin:0 auto;padding:max(4px,env(safe-area-inset-top,0px)) 16px max(14px,env(safe-area-inset-bottom,0px))}
+h1,h2,.num b,nav button,#one{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+svg{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+
+#top{display:flex;align-items:center;gap:4px;min-height:44px;flex:none}
+h1{flex:1;font-size:20px;white-space:nowrap}
+#top button{flex:none;min-height:44px;padding:0 8px;font-weight:700}
+
+nav{display:flex;gap:7px;flex:none;margin-top:-6px}
+nav button{flex:1;display:grid;grid-template-columns:22px auto;justify-content:center;align-items:center;gap:5px;min-height:54px;padding:7px 8px;border-radius:16px;font-size:18px;background:var(--paper);border:2px solid var(--g)}
+nav button[aria-current=true]{background:var(--g);box-shadow:0 4px 0 var(--i)}
+nav svg{width:22px;height:22px;color:var(--i)}
+nav u{grid-column:1/-1;height:5px;width:100%;border-radius:9px;background:color-mix(in srgb,var(--i) 20%,var(--paper));overflow:hidden}
+nav u i{display:block;height:100%;border-radius:9px;background:var(--i)}
+
+#note{margin:0 0 auto;background:var(--paper);border-radius:16px;padding:14px 16px;font-weight:500}
+#sheet{flex:1 1 auto;max-height:calc(var(--w) + 28px);display:flex;flex-direction:column;background:var(--paper);border-radius:24px;padding:6px 8px 10px;border:2px solid var(--g);box-shadow:0 5px 0 var(--g)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;flex:none;padding:0 2px 0 6px}
+.num{margin:0;flex:1;display:flex;align-items:center;gap:10px;font-weight:500;line-height:1.3;white-space:pre-line}
+.num b{flex:none;font-size:46px;color:var(--t);font-variant-numeric:tabular-nums}
+.pg{flex:none;display:flex;align-items:center;font-weight:700;border-radius:14px;background:color-mix(in srgb,var(--i) 20%,var(--paper))}
+.pg button{width:44px;height:44px;font-size:24px;line-height:1}
+#move{flex:none;min-height:44px;padding:0 12px;border-radius:14px;font-weight:700;color:var(--t);background:color-mix(in srgb,var(--i) 26%,var(--paper))}
+#box{flex:1;min-height:262px;container-type:size;display:grid;place-items:center}
+#grid{width:min(100cqw,100cqh);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;user-select:none;-webkit-user-select:none}
+.c{aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:50%;font:500 14px/1 "Noto Sans KR",sans-serif;letter-spacing:-.05em;color:color-mix(in srgb,var(--t) 82%,var(--paper));background:color-mix(in srgb,var(--i) 17%,var(--paper))}
+.ten{font-weight:700;background:color-mix(in srgb,var(--i) 40%,var(--paper));color:var(--t)}
+.on{background:none;color:var(--i);cursor:pointer}
+.on svg{transform:rotate(var(--r)) scale(1.1);opacity:var(--o)}
+.next{background:var(--paper);box-shadow:inset 0 0 0 2.5px var(--s);color:var(--t);font-weight:700;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.14)}}
+.pop svg{animation:pop .32s cubic-bezier(.3,1.5,.6,1) var(--d) backwards}
+@keyframes pop{0%{transform:rotate(var(--r)) scale(2.7);opacity:0}60%{transform:rotate(var(--r)) scale(.92);opacity:1}}
+
+#act{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:6px}
+.say,#one{grid-column:1/-1}
+.say{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;border-radius:14px;background:var(--paper);line-height:1.3}
+#say{margin:0;font-weight:500}
+#undo{flex:none;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.more{display:contents}
+.more button{height:48px;border-radius:14px;font-weight:700;font-size:18px;background:var(--paper);border:2px solid var(--g)}
+.more button:active{transform:scale(.95)}
+#one{height:66px;border-radius:20px;font-size:28px;color:var(--t);background:var(--i);box-shadow:0 6px 0 var(--s)}
+#one:active{transform:translateY(5px);box-shadow:0 1px 0 var(--s)}
+/* 사파리 주소창 때문에 화면이 낮아질 때: 버튼을 한 줄로 모은다 */
+@media(max-height:690px){
+  #act{grid-template-columns:repeat(4,1fr) 2.7fr;gap:7px}
+  #one{grid-column:auto;height:58px;font-size:22px}
+  .more button{height:58px}
+  .say{height:40px}
+}
+
+dialog{width:calc(var(--w) - 32px);max-width:none;border:0;border-radius:24px;padding:20px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgb(20 10 30/.55)}
+dialog h2{font-size:26px;outline:none}
+#fix{margin-top:max(12px,env(safe-area-inset-top,0px))}
+#fix p{margin:4px 0 14px;font-size:15px}
+label,legend{font-weight:700;padding:0}
+#total{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;border:2px solid var(--s);border-radius:14px;background:var(--paper);color:var(--ink);font:400 30px Jua,sans-serif}
+#fix #hint{margin:6px 0 12px;min-height:1.5em}
+fieldset{border:0;margin:0;padding:0}
+#shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+#shapes label{position:relative;aspect-ratio:1;min-height:44px;padding:6px;border-radius:14px;color:var(--i);cursor:pointer}
+#shapes label:has(:checked){background:color-mix(in srgb,var(--i) 22%,var(--paper));box-shadow:inset 0 0 0 2.5px var(--s)}
+#shapes label:has(:focus-visible){outline:3px solid var(--ink)}
+#shapes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.go button,#ok{min-height:52px;border-radius:14px;font-weight:700;background:color-mix(in srgb,var(--ink) 10%,var(--paper))}
+.go [type=submit],#ok{background:var(--i);color:var(--t)}
+
+/* 기록: 아래에서 올라오는 시트 */
+#hist{width:var(--w);margin:auto auto 0;border-radius:24px 24px 0 0;max-height:76%;padding:0 20px max(20px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+#hist[open]{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+#hist header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;background:var(--paper)}
+#close{min-height:44px;padding:0 4px;font-weight:700}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:grid;white-space:nowrap;grid-template-columns:108px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:46px;border-top:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+#log li:only-child:not(:has(b)){display:block;padding:14px 0}
+#log b{font-variant-numeric:tabular-nums}
+#log span{display:flex;height:17px;overflow:hidden}
+#log svg{width:17px;height:17px;flex:none;color:var(--i)}
+
+#done{text-align:center}
+#done svg{width:210px;height:210px;margin:4px auto 12px;color:var(--s);transform:rotate(-9deg)}
+#done[open] svg{animation:slam .45s cubic-bezier(.3,1.4,.6,1)}
+@keyframes slam{0%{transform:rotate(-9deg) scale(2.4);opacity:0}}
+#done p{margin:6px 0 18px}
+#ok{width:100%}
+@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+
+/* 처음 여는 화면과 백업 */
+.card{margin:0 0 auto;padding:20px;border:2px solid var(--g);border-radius:24px;background:var(--paper);box-shadow:0 5px 0 var(--g);overflow-y:auto}
+.card h2{font-size:26px}
+.card p{margin:8px 0 14px}
+.card ol{margin:0 0 18px;padding-left:1.3em}
+.card li{margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+input[type=text],textarea{display:block;width:100%;height:52px;padding:0 14px;border:2px solid var(--s);border-radius:14px;background:var(--paper);color:var(--ink);font:400 20px "Noto Sans KR",sans-serif;-webkit-appearance:none;appearance:none}
+::placeholder{color:color-mix(in srgb,var(--ink) 58%,var(--paper));opacity:1}
+textarea{height:92px;padding:10px 14px;font-size:16px;resize:none}
+.main,.plain{display:block;width:100%;min-height:52px;border-radius:14px;font-weight:700}
+.main{background:var(--i);color:var(--t)}
+.plain{background:color-mix(in srgb,var(--ink) 10%,var(--paper))}
+.link{display:block;margin:8px auto 0;min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.err{min-height:1.5em;font-weight:500}
+#bak{margin-top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100% - 24px);overflow-y:auto}
+#bak p{margin:6px 0 12px;font-size:15px}
+#bak header{display:flex;align-items:center;justify-content:space-between}
+#bak header button{min-height:44px;padding:0 4px;font-weight:700}
+#bak .two{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-bottom:20px}
+#bakopen{position:relative}
+#bakopen.due::after{content:"";position:absolute;top:8px;right:1px;width:8px;height:8px;border-radius:50%;background:var(--s)}
+#fix .row{margin:0}
+#fix #total,#fix #name{height:52px;margin-top:6px;padding:0 14px;font:400 24px Jua,"Noto Sans KR",sans-serif}
+#fix{max-height:calc(100% - 24px);overflow-y:auto}
+</style>
+</head>
+<body data-c="0">
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <g id="face" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round"><path d="M15.4 17.6v.9M24.6 17.6v.9M15.2 23.2q4.8 4.6 9.6 0"/></g>
+  </defs>
+  <symbol id="s-flower" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="9.5" r="7.6"/><circle cx="29.6" cy="15" r="7.6"/><circle cx="29.6" cy="26" r="7.6"/><circle cx="20" cy="31" r="7.6"/><circle cx="10.4" cy="26" r="7.6"/><circle cx="10.4" cy="15" r="7.6"/><circle cx="20" cy="20" r="11"/></g><use href="#face"/></symbol>
+  <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 5.5l4.6 9.4 10.2 1.4-7.4 7.2 1.8 10.2L20 28.9l-9.2 4.8 1.8-10.2-7.4-7.2 10.2-1.4z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><use href="#face" y="1"/></symbol>
+  <symbol id="s-heart" viewBox="0 0 40 40"><path d="M20 35C9 27.500 3.500 21.500 3.500 14.500 3.500 9 7.500 5.500 12 5.500c3.500 0 6.300 1.900 8 5 1.700-3.100 4.500-5 8-5 4.500 0 8.500 3.500 8.500 9C36.500 21.500 31 27.500 20 35z" fill="currentColor"/><use href="#face" y="-1"/></symbol>
+  <symbol id="s-bear" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="9.500" cy="10" r="6.500"/><circle cx="30.500" cy="10" r="6.500"/><ellipse cx="20" cy="21.500" rx="16" ry="14.500"/></g><g fill="var(--paper)"><circle cx="13.500" cy="18.500" r="1.900"/><circle cx="26.500" cy="18.500" r="1.900"/><ellipse cx="20" cy="25.500" rx="6.500" ry="5"/></g><ellipse cx="20" cy="23.800" rx="2.500" ry="1.800" fill="currentColor"/></symbol>
+  <symbol id="s-rabbit" viewBox="0 0 40 40"><g fill="currentColor"><ellipse cx="13" cy="10.500" rx="4.800" ry="9.500" transform="rotate(-8 13 10.500)"/><ellipse cx="27" cy="10.500" rx="4.800" ry="9.500" transform="rotate(8 27 10.500)"/><ellipse cx="20" cy="26" rx="14" ry="12"/></g><use href="#face" y="5"/></symbol>
+  <symbol id="s-cham" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16.500" fill="none" stroke="currentColor" stroke-width="3"/><text x="20" y="28" text-anchor="middle" font-family="Jua,sans-serif" font-size="22" fill="currentColor">참</text></symbol>
+</svg>
+
+<div id="app">
+  <header id="top"><h1>수학 도장판</h1><button id="open" hidden>기록</button><button id="edit" hidden>고치기</button><button id="bakopen" hidden>백업</button></header>
+
+  <section class="card" id="guide" hidden>
+    <h2>홈 화면에 먼저 추가해 주세요</h2>
+    <p>도장 기록은 홈 화면 아이콘 안에 저장돼요. 여기에 적은 기록은 아이콘으로 옮겨지지 않아요.</p>
+    <ol>
+      <li>공유 버튼(네모에 위쪽 화살표)을 눌러요. 안 보이면 ··· 버튼 안에 있어요.</li>
+      <li>"홈 화면에 추가"를 누르고, 이어서 "추가"를 눌러요.</li>
+      <li>홈 화면에 생긴 도장판 아이콘으로 열어요.</li>
+    </ol>
+    <p>카카오톡 같은 앱 안에서 열었다면 사파리로 다시 열어주세요.</p>
+    <button class="link" id="skip">추가하지 않고 여기서 쓰기</button>
+  </section>
+
+  <section class="card" id="setup" hidden>
+    <h2>학생을 적어주세요</h2>
+    <p>쓰던 도장판이 있으면 지금까지 모은 개수도 함께 적어요.</p>
+    <form id="first" novalidate>
+      <div id="rows"></div>
+      <p class="err" id="firsterr" role="status"></p>
+      <button class="main">시작하기</button>
+    </form>
+    <button class="link" id="restore">백업이 있으면 불러오기</button>
+  </section>
+
+  <nav id="tabs" aria-label="학생 고르기" hidden></nav>
+  <section id="sheet" aria-label="도장판" hidden>
+    <div class="head">
+      <p class="num"><b id="n">0</b><span id="left"></span></p>
+      <div class="pg" id="pg"><button id="prev" aria-label="이전 판">‹</button><span id="bn"></span><button id="nxt" aria-label="다음 판">›</button></div>
+      <button id="move">종이판 옮기기</button>
+    </div>
+    <div id="box"><div id="grid"></div></div>
+  </section>
+  <section id="act" aria-label="도장 찍기" hidden>
+    <div class="say"><p id="say" role="status"></p><button id="undo">되돌리기</button></div>
+    <div class="more" id="more"><button data-n="2">+2</button><button data-n="3">+3</button><button data-n="5">+5</button><button data-n="10">+10</button></div>
+    <button id="one">도장 찍기</button>
+  </section>
+</div>
+
+<dialog id="hist" aria-labelledby="histt">
+  <header><h2 id="histt" tabindex="-1" autofocus></h2><button id="close">닫기</button></header>
+  <ol id="log"></ol>
+</dialog>
+
+<dialog id="fix" aria-labelledby="fixt">
+  <form id="form" novalidate>
+    <h2 id="fixt" tabindex="-1" autofocus></h2>
+    <p>종이판 개수를 옮기거나 잘못 찍은 걸 고쳐요.</p>
+    <div class="row">
+      <label for="name">이름<input id="name" type="text" autocomplete="off" maxlength="6"></label>
+      <label for="total">모은 도장<input id="total" type="text" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+    <fieldset><legend>도장 모양</legend><div id="shapes"></div></fieldset>
+    <div class="go"><button type="button" id="no">취소</button><button type="submit">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="bak" aria-labelledby="bakt">
+  <header><h2 id="bakt" tabindex="-1" autofocus>백업</h2><button id="bakclose">닫기</button></header>
+  <div id="bakout">
+    <p>기록은 이 휴대폰에만 있어요. 가끔 복사해서 메모나 카카오톡에 붙여두세요.</p>
+    <div class="two"><button class="main" id="copy">복사하기</button><button class="plain" id="share" hidden>공유하기</button></div>
+    <p class="err" id="baksay" role="status"></p>
+  </div>
+  <label for="paste">백업 불러오기</label>
+  <textarea id="paste" placeholder="복사해 둔 백업을 붙여넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:6px"></textarea>
+  <p class="err" id="loadsay" role="status"></p>
+  <button class="plain" id="load">불러오기</button>
+</dialog>
+
+<dialog id="done" aria-labelledby="donet">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><g id="petals" fill="currentColor"></g><circle cx="100" cy="100" r="74" fill="var(--paper)"/><circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor" text-anchor="middle" font-family="Jua,sans-serif" font-size="28"><text x="100" y="94" font-size="48">참</text><text x="100" y="129">잘했어요</text></g></svg>
+  <h2 id="donet"></h2>
+  <p>도장 100개를 다 모았어요.</p>
+  <button id="ok">다음 판으로 넘어가기</button>
+</dialog>
+
+<script>
+{
+// 기록은 이 기기의 브라우저 저장소에만 있다. 서버로 보내는 것은 없다.
+const $=i=>document.getElementById(i);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SHAPES=[['flower','꽃'],['star','별'],['bear','곰'],['heart','하트'],['rabbit','토끼'],['cham','참']];
+const SIZE=100,MAX=5000,SLOTS=4;
+const DATA='stampboard-data-v1',CUR='stampboard-student',LAST='stampboard-last-backup';
+let students=[],cur=null,view=null,msg='',day=0,pending=null;
+let party=0; // 100개를 채운 순간부터 축하 창을 닫을 때까지 켜져 있다. 그동안은 찍히지 않는다
+
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const cleanName=v=>String(v??'').normalize('NFC').replace(/[|\s]+/g,' ').trim().slice(0,6);
+const me=()=>students.find(s=>s.id===cur);
+const boardOf=n=>Math.floor(n/SIZE); // 100개를 채우면 바로 다음 판이 지금 판이 된다
+const known=k=>SHAPES.some(x=>x[0]===k);
+const icon=s=>`<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-${s.shape}"/></svg>`;
+const make=(name,order,shape,stamps)=>({id:'s'+order,name:cleanName(name)||`학생 ${order+1}`,order,shape:known(shape)?shape:SHAPES[order%4][0],stamps,undo:[]});
+const dayKey=t=>{if(!t)return 0;const d=new Date(t*1000);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const today=()=>dayKey(Date.now()/1000);
+const dayName=t=>{
+  if(!t)return '이전 도장'; // 날짜 없이 옮겨 적은 도장
+  const y=new Date();y.setDate(y.getDate()-1);
+  if(dayKey(t)===today())return '오늘';
+  if(dayKey(t)===dayKey(y/1000))return '어제';
+  return new Date(t*1000).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'}).replace(' (','(');
+};
+
+/* ---------- 저장 ---------- */
+function read(){
+  let d;try{d=JSON.parse(get(DATA))}catch{}
+  students=Array.isArray(d?.students)?d.students.slice(0,SLOTS).map((s,i)=>make(s.name,i,s.shape,Array.isArray(s.stamps)?s.stamps.map(v=>Number(v)||0).slice(0,MAX):[])):[];
+}
+function save(s){
+  const ok=put(DATA,JSON.stringify({v:1,students:students.map(({name,shape,stamps})=>({name,shape,stamps}))}));
+  if(s){s.err=!ok;drawSay()}
+  return ok;
+}
+
+/* ---------- 그리기 ---------- */
+function drawTabs(){
+  $('tabs').innerHTML=students.map(s=>{
+    const b=party&&s.id===cur?SIZE:s.stamps.length%SIZE;
+    return `<button data-id="${s.id}" data-c="${s.order%4}" aria-current="${s.id===cur}">${icon(s)}<span>${esc(s.name)}</span><u><i style="width:${b/SIZE*100}%"></i></u></button>`}).join('');
+}
+function drawBoard(from=Infinity){
+  const s=me(),n=s.stamps.length,last=boardOf(n),b=Math.min(view??last,last),start=b*SIZE,here=Math.min(SIZE,n-start);
+  const hadFocus=document.activeElement?.classList.contains('next');
+  $('n').textContent=here;
+  $('left').textContent=here===SIZE?`${b+1}판 완성`:here?`${SIZE-here}개 남았어요`:b?'새 판이에요':'첫 도장을 찍어보세요';
+  $('pg').hidden=last===0;
+  $('bn').textContent=`${b+1}판`;
+  $('prev').disabled=b===0;$('nxt').disabled=b===last;
+  $('move').hidden=n>0;
+  let h='';
+  for(let i=0;i<SIZE;i++){
+    const k=start+i;
+    if(k<n)h+=`<i class="c on${k>=from?' pop':''}" data-k="${k}" style="--r:${(k*47)%25-12}deg;--o:${1-(k*31)%5*.03};--d:${Math.max(0,k-Math.max(from,start))*70}ms">${icon(s)}</i>`;
+    else if(k===n)h+=`<button class="c next" aria-label="${i+1}번 칸에 도장 찍기">${i+1}</button>`;
+    else h+=`<i class="c${i%10===9?' ten':''}">${i+1}</i>`;
+  }
+  $('grid').innerHTML=h;
+  if(hadFocus)$('grid').querySelector('.next')?.focus();
+}
+function drawSay(){
+  const s=me(),t=s.stamps.reduce((a,v)=>a+(v&&dayKey(v)===today()),0);
+  $('say').textContent=s.err?'저장하지 못했어요. 백업을 복사해 두세요.':msg||(t?`오늘 ${t}개 찍었어요`:'오늘은 아직 안 찍었어요');
+  $('undo').textContent=s.err?'다시 저장':'되돌리기';
+  $('undo').hidden=!s.err&&!s.undo.length;
+}
+function drawLog(){
+  const s=me(),g=new Map();
+  for(const t of s.stamps){const k=dayKey(t);g.has(k)?g.get(k).n++:g.set(k,{t,n:1})}
+  const rows=[...g].sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  $('histt').textContent=`${s.name} 찍은 기록`;
+  $('log').innerHTML=rows.map(r=>`<li>${esc(dayName(r.t))}<span>${icon(s).repeat(Math.min(r.n,10))}</span><b>${r.n}개</b></li>`).join('')||'<li>아직 찍은 도장이 없어요.</li>';
+}
+function drawDue(){
+  const last=+get(LAST)||0,due=students.some(s=>s.stamps.length)&&Date.now()-last>14*864e5;
+  $('bakopen').classList.toggle('due',due);
+  $('bakopen').setAttribute('aria-label',due?'백업, 백업할 때가 됐어요':'백업');
+}
+function draw(from){
+  day=today();
+  const on=students.length>0;
+  if(on&&!me())cur=students[0].id;
+  for(const i of ['tabs','sheet','act','open','edit','bakopen'])$(i).hidden=!on;
+  if(!on)return;
+  $('guide').hidden=$('setup').hidden=true;
+  document.body.dataset.c=document.documentElement.dataset.c=me().order%4;
+  drawTabs();drawBoard(from);drawSay();drawLog();drawDue();
+}
+
+/* ---------- 찍기 ---------- */
+function change(s,next,text,from,show=null){
+  if(show===null)stopParty();
+  s.undo.push({stamps:s.stamps,shape:s.shape,name:s.name});
+  Object.assign(s,next);view=show;msg=text;
+  draw(from);save(s);
+}
+function stamp(count){
+  const s=me();
+  if(!s||party)return;
+  const n=s.stamps.length,t=Math.floor(Date.now()/1000);
+  if(n+count>MAX)return;
+  const stamps=s.stamps.concat(Array(count).fill(t)),all=stamps.filter(v=>v&&dayKey(v)===today()).length;
+  const text=all>count?`방금 ${count}개, 오늘 모두 ${all}개 찍었어요`:`방금 ${count}개 찍었어요`;
+  const board=boardOf(n);
+  if(boardOf(stamps.length)===board)return change(s,{stamps},text,n);
+  // 판이 다 찼다: 100번째 칸까지 찍히는 걸 보여주고, 축하 창을 닫으면 새 판으로 넘긴다
+  party=setTimeout(()=>{
+    if(document.querySelector('dialog[open]'))return endParty();
+    $('donet').textContent=`${s.name}, ${board+1}판 완성!`;$('done').showModal();
+  },((board+1)*SIZE-n)*70+450);
+  change(s,{stamps},text,n,board);
+}
+function stopParty(){clearTimeout(party);party=0}
+function endParty(){
+  if(!party)return;
+  stopParty();view=null;
+  drawTabs();drawBoard(boardOf(me().stamps.length)*SIZE);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    $('sheet').animate([{transform:'translateX(105%)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'});
+}
+
+/* ---------- 고치기 ---------- */
+const count=v=>{v=v.trim();return v===''?0:/^\d+$/.test(v)&&+v<=MAX?+v:null};
+function hint(){
+  const n=count($('total').value),d=n-me().stamps.length;
+  $('hint').textContent=n===null?`0부터 ${MAX}까지 숫자로 적어주세요.`:[n>=SIZE?`${boardOf(n)+1}판째 ${n%SIZE}개`:'',d>0?`지금보다 ${d}개 늘어나요`:d<0?`지금보다 ${-d}개 지워져요`:''].filter(Boolean).join(', ')||(n?'':'100개를 채우면 다음 판으로 넘어가요.');
+  return n;
+}
+function openFix(){
+  const s=me();
+  $('fixt').textContent=`${s.name} 도장판 고치기`;
+  $('name').value=s.name;$('total').value=s.stamps.length;
+  $('shapes').innerHTML=SHAPES.map(([k,t])=>`<label title="${t}"><input type="radio" name="shape" id="shape-${k}" value="${k}" aria-label="${t}"${k===s.shape?' checked':''}><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-${k}"/></svg></label>`).join('');
+  hint();$('fix').showModal();
+}
+
+/* ---------- 백업: 사람이 읽을 수 있는 글자. 날짜별 개수만 담고 시각은 담지 않는다 ---------- */
+function backupText(){
+  const lines=students.map(s=>{
+    const g=[];
+    for(const t of s.stamps){const k=dayKey(t)||'이전',l=g[g.length-1];l&&l[0]===k?l[1]++:g.push([k,1])}
+    return `${s.name} | ${SHAPES.find(x=>x[0]===s.shape)[1]} | ${g.map(x=>x.join('x')).join(' ')||'없음'}`;
+  });
+  return ['수학 도장판 백업',...lines,`끝 ${students.length}명 ${students.reduce((a,s)=>a+s.stamps.length,0)}개`].join('\n');
+}
+function parseBackup(text){
+  const out=[];let end=null;
+  for(const line of text.normalize('NFC').split(/\r?\n/)){
+    const e=line.match(/^\s*끝\s+(\d+)명\s+(\d+)개\s*$/);
+    if(e){end=e;break}
+    if(!line.includes('|'))continue;
+    const [name,shape,marks,...rest]=line.split('|').map(x=>x.trim());
+    if(rest.length||!name||!marks)return null;
+    const stamps=[];
+    if(marks!=='없음')for(const m of marks.split(/\s+/)){
+      const p=m.match(/^(이전|(\d{4})(\d\d)(\d\d))x(\d{1,4})$/);
+      if(!p||stamps.length+ +p[5]>MAX)return null;
+      let t=0;
+      if(p[2]){const d=new Date(+p[2],p[3]-1,+p[4],12);t=Math.floor(d/1000);if(dayKey(t)!==+p[1])return null}
+      for(let i=0;i<+p[5];i++)stamps.push(t);
+    }
+    out.push(make(name,out.length,SHAPES.find(x=>x[1]===shape)?.[0],stamps));
+  }
+  const total=out.reduce((a,s)=>a+s.stamps.length,0);
+  return end&&out.length&&out.length<=SLOTS&&out.length===+end[1]&&total===+end[2]?out:null;
+}
+function openBackup(){
+  const last=+get(LAST),on=students.length>0;
+  $('bakout').hidden=!on;$('share').hidden=!navigator.share;
+  $('baksay').textContent=last?`마지막 백업: ${dayName(last/1000)}`:'아직 백업한 적이 없어요.';
+  $('paste').value='';resetLoad();$('bak').showModal();
+}
+function resetLoad(){pending=null;$('loadsay').textContent='';$('load').textContent='불러오기'}
+function backedUp(text){put(LAST,Date.now());$('baksay').textContent=text;drawDue()}
+
+/* ---------- 누르기 ---------- */
+$('petals').innerHTML=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${100+78*Math.cos(a)}" cy="${100+78*Math.sin(a)}" r="19"/>`}).join('')+'<circle cx="100" cy="100" r="80"/>';
+$('rows').innerHTML=Array.from({length:SLOTS},(_,i)=>`<div class="row"><input id="name-${i}" type="text" maxlength="6" autocomplete="off" placeholder="이름" aria-label="${i+1}번째 학생 이름"><input id="count-${i}" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="개수" aria-label="${i+1}번째 학생이 모은 도장 개수"></div>`).join('');
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.dataset.id===cur)return;
+  stopParty();cur=b.dataset.id;view=null;msg='';put(CUR,cur);
+  draw();
+  [...$('tabs').children].find(x=>x.dataset.id===cur)?.focus({preventScroll:true});
+});
+$('one').addEventListener('click',()=>stamp(1));
+$('more').addEventListener('click',e=>{const n=+e.target.dataset.n;if(n)stamp(n)});
+$('grid').addEventListener('click',e=>{
+  if(e.target.closest('.next'))return stamp(1);
+  const c=e.target.closest('.on');if(!c)return;
+  const k=+c.dataset.k,t=me().stamps[k],w=dayName(t);
+  msg=`${k%SIZE+1}번째 도장: ${!t?'이전 도장이에요':w==='오늘'||w==='어제'?w+' 찍었어요':w+'에 찍었어요'}`;
+  drawSay();
+});
+$('undo').addEventListener('click',()=>{
+  const s=me();
+  if(s.err)return save(s);
+  const u=s.undo.pop();if(!u)return;
+  stopParty();Object.assign(s,u);view=null;msg='되돌렸어요';
+  draw();save(s);
+});
+$('prev').addEventListener('click',()=>{view=(view??boardOf(me().stamps.length))-1;drawBoard()});
+$('nxt').addEventListener('click',()=>{view=(view??0)+1;if(view>=boardOf(me().stamps.length))view=null;drawBoard()});
+$('edit').addEventListener('click',openFix);
+$('move').addEventListener('click',openFix);
+$('open').addEventListener('click',()=>{$('hist').showModal();$('hist').scrollTop=0});
+$('close').addEventListener('click',()=>$('hist').close());
+$('hist').addEventListener('click',e=>{if(e.clientY<$('hist').getBoundingClientRect().top)$('hist').close()});
+document.addEventListener('touchstart',()=>{},{passive:true}); // 아이폰에서 버튼 눌림 효과가 보이게
+$('total').addEventListener('input',hint);
+$('no').addEventListener('click',()=>$('fix').close());
+$('ok').addEventListener('click',()=>$('done').close());
+$('done').addEventListener('close',endParty);
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const s=me(),old=s.stamps,n=$('total').value.trim()===''?old.length:hint();
+  if(n===null)return $('total').focus();
+  const shape=$('form').elements.shape.value,name=cleanName($('name').value)||s.name;
+  $('fix').close();
+  if(n===old.length&&shape===s.shape&&name===s.name)return;
+  change(s,{name,shape,stamps:n>old.length?old.concat(Array(n-old.length).fill(0)):old.slice(0,n)},n===old.length?'바꿨어요':`${n}개로 고쳤어요`);
+});
+$('bakopen').addEventListener('click',openBackup);
+$('restore').addEventListener('click',openBackup);
+$('bakclose').addEventListener('click',()=>$('bak').close());
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(backupText());backedUp('복사했어요. 메모나 카카오톡에 붙여넣으세요.')}
+  catch{$('paste').value=backupText();$('paste').select();$('baksay').textContent='아래 칸의 글자를 길게 눌러 복사해 주세요.'}
+});
+$('share').addEventListener('click',async()=>{try{await navigator.share({text:backupText()});backedUp('백업했어요.')}catch{}});
+$('paste').addEventListener('input',resetLoad);
+$('load').addEventListener('click',()=>{
+  if(!pending){
+    pending=parseBackup($('paste').value);
+    if(!pending){$('loadsay').textContent=$('paste').value.trim()?'백업을 읽지 못했어요. "수학 도장판 백업"부터 "끝"까지 모두 붙여넣어 주세요.':'백업을 먼저 붙여넣어 주세요.';return}
+    if(students.length){
+      $('loadsay').textContent=`${pending.map(s=>`${s.name} ${s.stamps.length}개`).join(', ')}로 바꿔요. 지금 기록은 지워져요.`;
+      $('load').textContent='지금 기록을 지우고 불러오기';return;
+    }
+  }
+  begin(pending);$('bak').close();
+});
+function begin(list){
+  stopParty();students=list;cur=list[0].id;view=null;msg='';put(CUR,cur);
+  draw();save(me());scrollTo(0,0);
+  navigator.storage?.persist?.().catch(()=>{});
+}
+$('first').addEventListener('submit',e=>{
+  e.preventDefault();
+  const rows=Array.from({length:SLOTS},(_,i)=>({i,name:cleanName($('name-'+i).value),n:count($('count-'+i).value)}));
+  const bad=rows.find(r=>r.n===null||(r.n&&!r.name));
+  if(bad){$('firsterr').textContent=bad.n===null?`개수는 0부터 ${MAX}까지 숫자로 적어주세요.`:'개수만 있고 이름이 비어 있어요.';return $((bad.n===null?'count-':'name-')+bad.i).focus()}
+  const list=rows.filter(r=>r.name).map((r,k)=>make(r.name,k,null,Array(r.n).fill(0)));
+  if(!list.length){$('firsterr').textContent='학생 이름을 한 명 이상 적어주세요.';return $('name-0').focus()}
+  document.activeElement?.blur();begin(list);
+});
+$('skip').addEventListener('click',()=>{$('guide').hidden=true;$('setup').hidden=false});
+
+/* ---------- 시작 ---------- */
+read();cur=get(CUR);
+if(students.length)draw();
+else{
+  const installed=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+  $(installed?'setup':'guide').hidden=false;
+}
+// 며칠 켜둔 채 다시 열어도 "오늘"이 맞게
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&students.length&&day!==today()){msg='';draw()}});
+addEventListener('storage',e=>{if(e.key===DATA){stopParty();read();view=null;msg='';students.length?draw():location.reload()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
